@@ -1,0 +1,10 @@
+{
+  // Tells Cloudflare how to publish the website: static files only, no server code.
+  // https://developers.cloudflare.com/workers/static-assets/
+  "name": "degreehop",
+  "compatibility_date": "2026-12-23",
+  "assets": { "directory": "./dist" },
+  // Settings for pull request test versions. Required, but can be empty.
+  // https://developers.cloudflare.com/workers/previews/configuration/
+  "previews": {}
+}
