@@ -122,6 +122,7 @@ These are in build order. To create them, give Claude Code this prompt from the 
 4. The screen says that meeting the minimum doesn't guarantee a place and that Degreehop is unofficial.
 5. An unverified rule is clearly labeled and never looks like a verified one.
 6. It is readable on a phone and a laptop, in light and dark mode.
+7. Akshay has approved a rule before the screen shows it as verified.
 
 **Not included:** Simulations, earnings or comparing majors.
 
