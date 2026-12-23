@@ -1,0 +1,41 @@
+name: Checks
+
+on:
+  pull_request:
+
+# Read-only: this workflow can look at the code but can't change the repository.
+permissions:
+  contents: read
+
+# A new push replaces the run for the previous one.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Types, style and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to exact commits, because a version tag can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install packages
+        run: npm ci
+
+      # Each check runs even if an earlier one failed, so one run shows every problem.
+      - name: Type check
+        if: ${{ !cancelled() }}
+        run: npm run typecheck
+      - name: Style check
+        if: ${{ !cancelled() }}
+        run: npm run lint -- --max-warnings 0
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: npm test -- --ci
