@@ -3,6 +3,9 @@
   // https://developers.cloudflare.com/workers/static-assets/
   "name": "degreehop",
   "compatibility_date": "2026-12-23",
+  // Creates dist/ before publishing. It's here, not only in Cloudflare's dashboard,
+  // because pull request builds skipped the dashboard's build command.
+  "build": { "command": "npx expo export -p web" },
   "assets": { "directory": "./dist" },
   // Settings for pull request test versions. Required, but can be empty.
   // https://developers.cloudflare.com/workers/previews/configuration/
