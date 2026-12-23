@@ -1,5 +1,5 @@
 {
-  "name": "major-planner",
+  "name": "waypoint",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
