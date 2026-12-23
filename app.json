@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Waypoint",
-    "slug": "waypoint",
+    "name": "Degreehop",
+    "slug": "degreehop",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "waypoint",
+    "scheme": "degreehop",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
