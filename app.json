@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "major-planner",
-    "slug": "major-planner",
+    "name": "Waypoint",
+    "slug": "waypoint",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "majorplanner",
+    "scheme": "waypoint",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"

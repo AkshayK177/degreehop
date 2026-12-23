@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "uiuc/statistics-computer-science",
+  "school": "University of Illinois Urbana-Champaign",
+  "college": "Liberal Arts & Sciences",
+  "major": "Statistics & Computer Science",
+  "status": "draft",
+  "approval": { "approvedBy": null, "approvedOn": null },
+  "selective": true,
+  "sources": [
+    {
+      "id": "las-declaring",
+      "title": "LAS: Declaring a major",
+      "url": "https://las.illinois.edu/academics/programs/declaring",
+      "checkedOn": "2026-12-22"
+    },
+    {
+      "id": "las-ict",
+      "title": "LAS: Intercollegiate transfers",
+      "url": "https://las.illinois.edu/academics/icts",
+      "checkedOn": "2026-12-22"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "calculus",
+      "type": "courses",
+      "label": "Complete the calculus sequence through MATH 241",
+      "minCount": 1,
+      "anyOf": [["MATH 241"]],
+      "minGrade": null,
+      "sourceId": "las-declaring",
+      "locator": "Statistics & Computer Science"
+    },
+    {
+      "id": "statistics-course",
+      "type": "courses",
+      "label": "Earn at least a B- in one of the listed statistics or probability courses",
+      "minCount": 1,
+      "anyOf": [["STAT 400", "MATH 463"], ["STAT 408"], ["MATH 461"]],
+      "minGrade": "B-",
+      "sourceId": "las-declaring",
+      "locator": "Statistics & Computer Science"
+    },
+    {
+      "id": "cs-courses",
+      "type": "coursePool",
+      "label": "Earn at least an A- in two CS courses that the major requires, beyond CS 128",
+      "minCount": 2,
+      "minGrade": "A-",
+      "typical": ["CS 173", "CS 225"],
+      "ifTypicalAlreadyCredited": ["CS 233", "CS 241"],
+      "excluded": ["CS 128", "CS 222"],
+      "mustBeTakenAt": "University of Illinois Urbana-Champaign",
+      "poolIsComplete": false,
+      "sourceId": "las-declaring",
+      "locator": null
+    },
+    {
+      "id": "cumulative-gpa",
+      "type": "gpa",
+      "label": "Have a cumulative GPA of at least 3.67",
+      "scope": "cumulative",
+      "minimum": 3.67,
+      "sourceId": "las-declaring",
+      "locator": "Statistics & Computer Science"
+    },
+    {
+      "id": "information-session",
+      "type": "action",
+      "label": "Complete the CS + X information session and its verification",
+      "sourceId": "las-ict",
+      "locator": null
+    },
+    {
+      "id": "portfolio-application",
+      "type": "action",
+      "label": "Submit the portfolio application for one CS + X major only",
+      "sourceId": "las-declaring",
+      "locator": null
+    },
+    {
+      "id": "apply-by-term",
+      "type": "timing",
+      "label": "Apply by your fifth semester of enrollment",
+      "latestTerm": 5,
+      "countsTermsElsewhere": null,
+      "sourceId": "las-declaring",
+      "locator": null
+    },
+    {
+      "id": "admitted-by-term",
+      "type": "timing",
+      "label": "Be admitted to the major by your sixth term, counting terms at other colleges",
+      "latestTerm": 6,
+      "countsTermsElsewhere": true,
+      "sourceId": "las-ict",
+      "locator": null
+    }
+  ],
+  "windows": [
+    { "opens": "2027-02-08", "closes": "2027-02-26", "sourceId": "las-ict" }
+  ],
+  "advisorQuestions": [
+    "The page gives no minimum grade for MATH 241. Is passing enough?",
+    "Which CS courses count besides CS 173, CS 225, CS 233 and CS 241?",
+    "One page says to attend an information session in the semester of your final qualifying course. The other describes a video and a verification form. Which applies to the February 2027 window?",
+    "Do courses still in progress count when the application is submitted?",
+    "How are repeated courses treated?",
+    "LAS generally asks for one year in your current college before a transfer. Does that apply to CS + X?"
+  ]
+}
