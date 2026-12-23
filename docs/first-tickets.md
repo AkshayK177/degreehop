@@ -8,15 +8,15 @@ These are in build order. To create them, give Claude Code this prompt from the 
 
 ## 1. Finish the project setup
 
-**Goal:** The project uses the Waypoint name and can be published as a static website.
+**Goal:** The project uses the Degreehop name and can be published as a static website.
 
 **Acceptance criteria**
-1. The old name `major-planner` appears nowhere in the project except in this file.
+1. The old names `major-planner` and `waypoint` appear nowhere in the project except in this file and the note about Jira in `CLAUDE.md`.
 2. `web.output` in `app.json` is `static`.
 3. `npx expo export -p web` finishes without errors and creates `dist/`.
 4. The starter app opens on the web and in the iPhone simulator.
 
-**Not included:** Final name, icon or colors.
+**Not included:** Final icon or colors.
 
 **Depends on:** Nothing
 
@@ -119,7 +119,7 @@ These are in build order. To create them, give Claude Code this prompt from the 
 1. The screen shows what's met, what isn't and what needs an advisor, using words and icons as well as color.
 2. Each requirement shows its official link and checked date.
 3. The GPA needed to reach the minimum is shown.
-4. The screen says that meeting the minimum doesn't guarantee a place and that Waypoint is unofficial.
+4. The screen says that meeting the minimum doesn't guarantee a place and that Degreehop is unofficial.
 5. An unverified rule is clearly labeled and never looks like a verified one.
 6. It is readable on a phone and a laptop, in light and dark mode.
 
@@ -131,7 +131,7 @@ These are in build order. To create them, give Claude Code this prompt from the 
 
 ## 8. Add the other four UIUC majors
 
-**Goal:** Waypoint covers all five UIUC launch majors.
+**Goal:** Degreehop covers all five UIUC launch majors.
 
 **Acceptance criteria**
 1. Mathematics & Computer Science, Computer Science + Economics, Statistics, and Economics each have two independent readings, from backend and QA.
@@ -150,7 +150,7 @@ These are in build order. To create them, give Claude Code this prompt from the 
 
 ## 9. Prepare UIUC grade data
 
-**Goal:** Waypoint has a small, clean file of past grade counts by course.
+**Goal:** Degreehop has a small, clean file of past grade counts by course.
 
 **Blocked until:** Akshay has written permission to use the dataset, or decides to request the records from the university.
 
