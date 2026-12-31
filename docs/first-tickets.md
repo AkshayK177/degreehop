@@ -1,8 +1,8 @@
-# First 12 tickets
+# First 14 tickets
 
-Tickets 1 to 10 are in build order. Tickets 11 and 12 were added later. Ticket 11 can start any time after 5. Ticket 12 comes after 6 and before 7. To create them, give Claude Code this prompt from the project folder:
+Tickets 1 to 10 are in build order. Tickets 11 to 14 were added later. Ticket 11 can start any time after 5. Ticket 12 comes after 6 and before 7. Ticket 13 can start any time after 3. Ticket 14 comes after 13 and before 7. To create them, give Claude Code this prompt from the project folder:
 
-> Use the product-manager agent to read docs/first-tickets.md and create these 12 tickets in my Jira project, in this order. Check for duplicates first. Link each ticket to the ones it depends on, if my Jira project supports links. Then list the ticket keys.
+> Use the product-manager agent to read docs/first-tickets.md and create these 14 tickets in my Jira project, in this order. Check for duplicates first. Link each ticket to the ones it depends on, if my Jira project supports links. Then list the ticket keys.
 
 ---
 
@@ -121,16 +121,16 @@ Tickets 1 to 10 are in build order. Tickets 11 and 12 were added later. Ticket 1
 
 **Acceptance criteria**
 1. The screen shows what's met, what isn't and what needs an advisor, using words and icons as well as color.
-2. Each requirement shows its official link and checked date.
+2. Each requirement shows its official link and checked date. The screen also shows when a person last approved the rule and when its page was last checked, using the dates from ticket 14.
 3. A student can enter their planned GPA hours, with a minimum of 1. The GPA needed to reach the minimum is shown with the word "about" beside it, along with the assumptions behind it.
 4. The screen says that meeting the minimum doesn't guarantee a place and that DegreeHop is unofficial.
-5. A rule that isn't approved shows a "Not verified" state. It lists the requirements without any results and never looks like a verified rule.
+5. A rule that isn't approved, or whose last page check is over 30 days old, shows a "Not verified" state. It lists the requirements without any results and never looks like a verified rule.
 6. It is readable on a phone and a laptop, in light and dark mode.
 7. Akshay has approved a rule before the screen shows it as verified.
 
 **Not included:** Simulations, earnings or comparing majors.
 
-**Depends on:** 4, 5, 6, 12
+**Depends on:** 4, 5, 6, 12, 14
 
 ---
 
@@ -239,3 +239,58 @@ Tickets 1 to 10 are in build order. Tickets 11 and 12 were added later. Ticket 1
 **Not included:** Importing a transcript.
 
 **Depends on:** 6
+
+---
+
+## 13. Check official pages every week
+
+**Goal:** Akshay finds out within about a week when an official page changes, so students don't rely on an outdated rule.
+
+**Acceptance criteria**
+1. A script runs every week in GitHub Actions. It uses no AI and no paid services.
+2. For each `approved` rule, it checks the sections of the official pages that the rule relies on.
+3. Only a fingerprint of each section's text is stored. The text itself never appears in the project, the logs or an alert.
+4. If every section is unchanged, the rule's "last checked" date is updated. This date is separate from the dates a person sets.
+5. If a section changed, Akshay is alerted, the rule moves to `under-review` and its earlier approval details are kept.
+6. If a page can't be read, Akshay is alerted and the date stays as it was. A site that blocks the script counts as a page that can't be read. The script never works around a block.
+7. The script can never set a rule to `approved`. A test proves this.
+8. Akshay finds out if the script stops running, even if it fails before it can send an alert.
+9. Tests cover unchanged, changed and unreadable pages without contacting the real sites.
+
+**The architect decides, and Akshay approves, before building:**
+- How the script saves its updates while `main` is protected, with the fewest permissions possible
+- How Akshay is alerted, and how Akshay will know if the script stops running. GitHub can turn off scheduled workflows in a public repository after 60 days without activity.
+- Where the fingerprints and the "last checked" date are stored, and when the first fingerprint is taken, so that it matches the page Akshay approved
+- What happens when a page loads but the section can't be found
+
+**Not included:** Deciding what a change means, or updating a requirement. A person does both. Showing the dates in the app.
+
+**Note:** No rule is approved until ticket 11 is done, so until then the script has no real rule to check.
+
+**Depends on:** 2, 3
+
+---
+
+## 14. Keep rules current in the app
+
+**Goal:** Students get the latest rules on the website and iPhone app without waiting for an app update, and never see results from a rule that hasn't been checked recently.
+
+**Acceptance criteria**
+1. The website and the iPhone app download the latest rules from degreehop.com.
+2. Every downloaded rule is checked with `checkRule` before it is used. One that fails is never used and never replaces a good copy.
+3. The last good copy is kept on the device and works offline.
+4. No student data is sent. QA confirms this by watching network activity.
+5. For each rule, the app has the date a person last approved it and the date its page was last checked, ready for ticket 7 to show.
+6. If the last check is over 30 days old, the rule counts as "Not verified" and gives no results. This also applies offline. A check exactly 30 days old still counts as current.
+7. If there is no good copy and the download fails, the app says so and shows no results.
+
+**The architect decides, and Akshay approves, before building:**
+- How the rules and the newest "last checked" dates reach degreehop.com after each weekly check
+- Whether every student downloads the same set of rules, so that a request doesn't reveal which major they are looking at
+- How an older iPhone app handles a newer rule format, because `checkRule` rejects fields it doesn't know
+
+**Before starting:** degreehop.com must be able to serve the rules. No ticket covers publishing the website yet.
+
+**Not included:** The results screen, which is ticket 7. Publishing the website.
+
+**Depends on:** 3, 13
