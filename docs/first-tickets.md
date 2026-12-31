@@ -289,8 +289,8 @@ Tickets 1 to 10 are in build order. Tickets 11 to 14 were added later. Ticket 11
 - Whether every student downloads the same set of rules, so that a request doesn't reveal which major they are looking at
 - How an older iPhone app handles a newer rule format, because `checkRule` rejects fields it doesn't know
 
-**Before starting:** degreehop.com must be able to serve the rules. No ticket covers publishing the website yet.
+**Before starting:** degreehop.com must be able to serve the rules. WAY-13 published the website on Cloudflare but didn't connect degreehop.com, and no ticket covers that yet.
 
-**Not included:** The results screen, which is ticket 7. Publishing the website.
+**Not included:** The results screen, which is ticket 7. Connecting degreehop.com.
 
 **Depends on:** 3, 13
