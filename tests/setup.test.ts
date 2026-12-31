@@ -2,8 +2,8 @@ import appConfig from '../app.json';
 
 describe('app.json', () => {
   // Catches the app being renamed or its capitalization changing.
-  it('names the app Degreehop', () => {
-    expect(appConfig.expo.name).toBe('Degreehop');
+  it('names the app DegreeHop', () => {
+    expect(appConfig.expo.name).toBe('DegreeHop');
   });
 
   // Catches the website export being switched away from static files.
