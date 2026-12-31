@@ -30,6 +30,32 @@ To approve a rule, Akshay edits the file by hand: fill in any `locator` that is 
 - **Before approving,** Akshay confirms the order of `ifTypicalAlreadyCredited` on the official page, because it affects results.
 - **Test to update:** approving `uiuc/statistics-computer-science`, or changing its `checkedOn` dates, makes the real-rule test in `tests/engine/check-record.test.ts` fail. QA updates that test in the same pull request.
 
+## Planned: keeping rules current
+
+**Not in use yet.** Tickets 13 and 14 in `docs/first-tickets.md` build the first part of this. Don't add new fields to a rule file before then, because the check rejects fields it doesn't know. The architect settles the names and where the values are stored.
+
+**Two dates for students.** They mean different things, so neither replaces the other:
+
+| Date | Meaning | Set by |
+| --- | --- | --- |
+| Last approved | A person read the official page and confirmed every field. This is today's `approvedOn`. | Akshay, by hand |
+| Last checked | The weekly script found the page sections unchanged. This is a new value. | The script |
+
+- A source's `checkedOn` keeps its meaning: the day the page was read for this file. The script never changes it.
+- An unchanged page updates only the "last checked" date. It doesn't renew an approval.
+- A changed page moves the rule to `under-review`. A page that can't be read leaves the date alone.
+- The script can never set a rule to `approved`.
+- When the last check is over 30 days old, the app shows "Not verified" instead of results.
+
+**A yearly reread.** At least once a year, a person rereads the official pages for every approved rule, even if the script found no change. The script compares only the sections it was given, so it can miss a new requirement elsewhere. If everything still matches, Akshay updates `checkedOn` and `approvedOn` by hand. Still to decide: how Akshay is reminded, and what students see if a reread is late.
+
+**Named approvers for other schools.** Today only Akshay can approve a rule, for any school. Later, a named person could approve rules for one school. Before that happens:
+
+- Akshay names each approver and the school they cover, in a list kept in the project.
+- `approvedBy` holds the approver's name, and the check rejects a name that isn't listed for that school.
+- Each approver agrees to their name being public, because the repository is public.
+- Akshay updates the approval rule in `CLAUDE.md`. An approver is always a person, never an agent or a script.
+
 ## Requirement types
 
 Every requirement has an `id`, a `type`, a `label` in our own words, a `sourceId` and a `locator`. The `sourceId` is the `id` of a source in the same file. The locator names the heading on the page where the requirement appears, or is `null` until someone has confirmed it.
