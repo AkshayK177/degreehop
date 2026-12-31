@@ -1,8 +1,8 @@
-# First 11 tickets
+# First 12 tickets
 
-Tickets 1 to 10 are in build order. Ticket 11 was added later and can start any time after 5. To create them, give Claude Code this prompt from the project folder:
+Tickets 1 to 10 are in build order. Tickets 11 and 12 were added later. Ticket 11 can start any time after 5. Ticket 12 comes after 6 and before 7. To create them, give Claude Code this prompt from the project folder:
 
-> Use the product-manager agent to read docs/first-tickets.md and create these 11 tickets in my Jira project, in this order. Check for duplicates first. Link each ticket to the ones it depends on, if my Jira project supports links. Then list the ticket keys.
+> Use the product-manager agent to read docs/first-tickets.md and create these 12 tickets in my Jira project, in this order. Check for duplicates first. Link each ticket to the ones it depends on, if my Jira project supports links. Then list the ticket keys.
 
 ---
 
@@ -92,25 +92,24 @@ Tickets 1 to 10 are in build order. Ticket 11 was added later and can start any 
 
 ---
 
-## 6. Enter courses and grades
+## 6. Save a student's record on their device
 
-**Goal:** A student can enter their record in a few minutes, and it stays on their device.
+**Goal:** A student's courses, GPA and GPA hours can be saved, changed and deleted on their device without losing or guessing anything.
 
 **Acceptance criteria**
-1. A student can add, edit and remove courses with a grade, credit hours and term. Every grade option in `src/engine/student-record.ts` is offered.
+1. Courses can be added, edited and removed with a grade, credit hours, term and where each was taken. Every grade option in `src/engine/student-record.ts` can be saved.
 2. "cs225", "CS 225" and "CS-225" are treated as the same course.
-3. The screen asks where each course was taken, with nothing preselected. Until the student answers, it is saved as not answered.
-4. A student can enter a current GPA and GPA hours without listing every course. The screen asks for the GPA with every decimal place and explains the term "GPA hours."
-5. The information is still there after closing and reopening, on both iPhone and web.
-6. The school name and a version number are saved with the record.
-7. One clear button deletes everything, after asking to confirm.
-8. No course or grade is sent over the network. QA confirms this by watching network activity.
-9. The screen works with VoiceOver and with a keyboard.
-10. The Expo starter screens and the starter `README.md` are replaced with DegreeHop's own.
+3. Where a course was taken is saved as not answered until the student answers.
+4. A GPA and GPA hours can be saved without any courses. The GPA is never rounded, and a missing value never becomes 0.
+5. The school name and a version number are saved with the record.
+6. A saved record that is damaged or from a newer version is never overwritten.
+7. Changes made in two browser tabs don't silently overwrite each other.
+8. Deleting everything removes the record and confirms that it is gone.
+9. An iPhone backup can include the record.
 
-**Before building the screen:** Akshay approves a visual design.
+**Design:** `docs/designs/way-6-enter-record.md`, part 1
 
-**Not included:** Importing a transcript.
+**Not included:** The entry screen, which is ticket 12. Importing a transcript.
 
 **Depends on:** 2, 5
 
@@ -131,7 +130,7 @@ Tickets 1 to 10 are in build order. Ticket 11 was added later and can start any 
 
 **Not included:** Simulations, earnings or comparing majors.
 
-**Depends on:** 4, 5, 6
+**Depends on:** 4, 5, 6, 12
 
 ---
 
@@ -214,3 +213,29 @@ Tickets 1 to 10 are in build order. Ticket 11 was added later and can start any 
 **Not included:** Other majors or screens.
 
 **Depends on:** 3, 5
+
+---
+
+## 12. Build the screen for entering courses and grades
+
+**Goal:** A student can enter their record in a few minutes, and it stays on their device.
+
+**Acceptance criteria**
+1. A student can add, edit and remove courses with a grade, credit hours and term. Every grade option in `src/engine/student-record.ts` is offered.
+2. The screen asks where each course was taken, with nothing preselected.
+3. A student can enter a current GPA and GPA hours without listing every course. The screen asks for the GPA with every decimal place and explains the term "GPA hours."
+4. The information is still there after closing and reopening, on both iPhone and web.
+5. One clear button deletes everything, after asking to confirm.
+6. No course or grade is sent over the network. QA confirms this by watching network activity.
+7. The screen says where the record is saved, that a device backup may include it, and that a browser may delete it.
+8. If the record can't be read or saved, the screen says so and never shows it as empty.
+9. The screen works with VoiceOver and with a keyboard.
+10. The Expo starter screens and the starter `README.md` are replaced with DegreeHop's own.
+
+**Before building the screen:** Akshay approves a visual design.
+
+**Design:** `docs/designs/way-6-enter-record.md`, part 2
+
+**Not included:** Importing a transcript.
+
+**Depends on:** 6
