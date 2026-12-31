@@ -6,7 +6,7 @@ Status: approved by Akshay on 2026-12-30, with three changes, all included below
 2. A GPA exactly at the minimum is still Met, but the reason asks for every decimal place.
 3. A later stand-in (CS 241) counts only if the earlier one (CS 233) does.
 
-Parts marked **[build]** are clarifications added during the build. They came after the approval, so Akshay hasn't approved them. Section 9 lists them.
+Parts marked **[build]** are clarifications added during the build. They came after the first approval. Akshay approved them separately on 2026-12-30. Section 9 lists them.
 
 ## 1. Problem
 
@@ -426,7 +426,7 @@ Akshay approved everything below on 2026-12-30. No design questions are open.
 
 ## 9. Clarifications added during the build
 
-Added on 2026-12-30, after the approval. **Akshay hasn't approved these.** None changes an outcome for the current rule.
+Added on 2026-12-30, after the first approval. **Akshay approved all three on 2026-12-30.** None changes an outcome for the current rule.
 
 1. **A pool with no named courses** gives Check with an advisor. The first design would have given a false Not met.
 2. **A cross-listed course keeps all its numbers in the note,** even if one attempt was withdrawn.
