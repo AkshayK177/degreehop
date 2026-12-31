@@ -8,7 +8,7 @@ These are in build order. To create them, give Claude Code this prompt from the 
 
 ## 1. Finish the project setup
 
-**Goal:** The project uses the Degreehop name and can be published as a static website.
+**Goal:** The project uses the DegreeHop name and can be published as a static website.
 
 **Acceptance criteria**
 1. The old names `major-planner` and `waypoint` appear nowhere in the project except in this file and the note about Jira in `CLAUDE.md`.
@@ -119,7 +119,7 @@ These are in build order. To create them, give Claude Code this prompt from the 
 1. The screen shows what's met, what isn't and what needs an advisor, using words and icons as well as color.
 2. Each requirement shows its official link and checked date.
 3. The GPA needed to reach the minimum is shown.
-4. The screen says that meeting the minimum doesn't guarantee a place and that Degreehop is unofficial.
+4. The screen says that meeting the minimum doesn't guarantee a place and that DegreeHop is unofficial.
 5. An unverified rule is clearly labeled and never looks like a verified one.
 6. It is readable on a phone and a laptop, in light and dark mode.
 7. Akshay has approved a rule before the screen shows it as verified.
@@ -132,7 +132,7 @@ These are in build order. To create them, give Claude Code this prompt from the 
 
 ## 8. Add the other four UIUC majors
 
-**Goal:** Degreehop covers all five UIUC launch majors.
+**Goal:** DegreeHop covers all five UIUC launch majors.
 
 **Acceptance criteria**
 1. Mathematics & Computer Science, Computer Science + Economics, Statistics, and Economics each have two independent readings, from backend and QA.
@@ -151,7 +151,7 @@ These are in build order. To create them, give Claude Code this prompt from the 
 
 ## 9. Prepare UIUC grade data
 
-**Goal:** Degreehop has a small, clean file of past grade counts by course.
+**Goal:** DegreeHop has a small, clean file of past grade counts by course.
 
 **Blocked until:** Akshay has written permission to use the dataset, or decides to request the records from the university.
 
