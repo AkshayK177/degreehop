@@ -1,8 +1,8 @@
-# First 14 tickets
+# First 15 tickets
 
-Tickets 1 to 10 are in build order. Tickets 11 to 14 were added later. Ticket 11 can start any time after 5. Ticket 12 comes after 6 and before 7. Ticket 13 can start any time after 3. Ticket 14 comes after 13 and before 7. To create them, give Claude Code this prompt from the project folder:
+Tickets 1 to 10 are in build order. Tickets 11 to 15 were added later. Ticket 11 can start any time after 5. Ticket 12 comes after 6 and before 7. Ticket 13 can start any time after 3. Ticket 14 comes after 13 and 15, and before 7. Ticket 15 can start any time. To create them, give Claude Code this prompt from the project folder:
 
-> Use the product-manager agent to read docs/first-tickets.md and create these 14 tickets in my Jira project, in this order. Check for duplicates first. Link each ticket to the ones it depends on, if my Jira project supports links. Then list the ticket keys.
+> Use the product-manager agent to read docs/first-tickets.md and create these 15 tickets in my Jira project, in this order. Check for duplicates first. Link each ticket to the ones it depends on, if my Jira project supports links. Then list the ticket keys.
 
 ---
 
@@ -289,8 +289,28 @@ Tickets 1 to 10 are in build order. Tickets 11 to 14 were added later. Ticket 11
 - Whether every student downloads the same set of rules, so that a request doesn't reveal which major they are looking at
 - How an older iPhone app handles a newer rule format, because `checkRule` rejects fields it doesn't know
 
-**Before starting:** degreehop.com must be able to serve the rules. WAY-13 published the website on Cloudflare but didn't connect degreehop.com, and no ticket covers that yet.
+**Not included:** The results screen, which is ticket 7. Connecting degreehop.com, which is ticket 15.
 
-**Not included:** The results screen, which is ticket 7. Connecting degreehop.com.
+**Depends on:** 3, 13, 15
 
-**Depends on:** 3, 13
+---
+
+## 15. Connect degreehop.com to the website
+
+**Goal:** Students can open DegreeHop at degreehop.com, and the app has a lasting address to download rules from.
+
+**Acceptance criteria**
+1. https://degreehop.com opens the published website with no security warning.
+2. http://degreehop.com and www.degreehop.com both lead to https://degreehop.com.
+3. After a merge to `main`, the new version appears at degreehop.com without extra steps.
+4. Pull request test versions never appear at degreehop.com.
+5. Akshay approves any cost before it is added.
+6. No keys, tokens or account details are saved in the project.
+
+**Akshay does:** Any step that needs the Cloudflare account.
+
+**Not included:** Serving the rules, which is ticket 14. Email at degreehop.com.
+
+**Note:** WAY-13 published the website on Cloudflare at a workers.dev address.
+
+**Depends on:** 1, and WAY-13, which is done
