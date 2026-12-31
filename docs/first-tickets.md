@@ -1,8 +1,8 @@
-# First 10 tickets
+# First 11 tickets
 
-These are in build order. To create them, give Claude Code this prompt from the project folder:
+Tickets 1 to 10 are in build order. Ticket 11 was added later and can start any time after 5. To create them, give Claude Code this prompt from the project folder:
 
-> Use the product-manager agent to read docs/first-tickets.md and create these 10 tickets in my Jira project, in this order. Check for duplicates first. Link each ticket to the ones it depends on, if my Jira project supports links. Then list the ticket keys.
+> Use the product-manager agent to read docs/first-tickets.md and create these 11 tickets in my Jira project, in this order. Check for duplicates first. Link each ticket to the ones it depends on, if my Jira project supports links. Then list the ticket keys.
 
 ---
 
@@ -81,7 +81,7 @@ These are in build order. To create them, give Claude Code this prompt from the 
 2. CS 222 never counts toward the two CS courses.
 3. An A- counts and a B+ doesn't for the CS courses.
 4. STAT 400 and MATH 463 count as one course, not two.
-5. A CS course that isn't on the list returns "check with an advisor."
+5. A CS course that isn't on the list returns "check with an advisor" only when it could complete the requirement.
 6. A 3.666 GPA doesn't meet a 3.67 minimum.
 7. A rule that isn't `approved` returns "not verified."
 8. Session, portfolio and timing items appear as things to do, not as met.
@@ -97,17 +97,22 @@ These are in build order. To create them, give Claude Code this prompt from the 
 **Goal:** A student can enter their record in a few minutes, and it stays on their device.
 
 **Acceptance criteria**
-1. A student can add, edit and remove courses with a grade, credit hours and term.
+1. A student can add, edit and remove courses with a grade, credit hours and term. Every grade option in `src/engine/student-record.ts` is offered.
 2. "cs225", "CS 225" and "CS-225" are treated as the same course.
-3. A student can enter a current GPA and total hours without listing every course.
-4. The information is still there after closing and reopening, on both iPhone and web.
-5. One clear button deletes everything, after asking to confirm.
-6. No course or grade is sent over the network. QA confirms this by watching network activity.
-7. The screen works with VoiceOver and with a keyboard.
+3. The screen asks where each course was taken, with nothing preselected. Until the student answers, it is saved as not answered.
+4. A student can enter a current GPA and GPA hours without listing every course. The screen asks for the GPA with every decimal place and explains the term "GPA hours."
+5. The information is still there after closing and reopening, on both iPhone and web.
+6. The school name and a version number are saved with the record.
+7. One clear button deletes everything, after asking to confirm.
+8. No course or grade is sent over the network. QA confirms this by watching network activity.
+9. The screen works with VoiceOver and with a keyboard.
+10. The Expo starter screens and the starter `README.md` are replaced with DegreeHop's own.
+
+**Before building the screen:** Akshay approves a visual design.
 
 **Not included:** Importing a transcript.
 
-**Depends on:** 2
+**Depends on:** 2, 5
 
 ---
 
@@ -118,9 +123,9 @@ These are in build order. To create them, give Claude Code this prompt from the 
 **Acceptance criteria**
 1. The screen shows what's met, what isn't and what needs an advisor, using words and icons as well as color.
 2. Each requirement shows its official link and checked date.
-3. The GPA needed to reach the minimum is shown.
+3. A student can enter their planned GPA hours, with a minimum of 1. The GPA needed to reach the minimum is shown with the word "about" beside it, along with the assumptions behind it.
 4. The screen says that meeting the minimum doesn't guarantee a place and that DegreeHop is unofficial.
-5. An unverified rule is clearly labeled and never looks like a verified one.
+5. A rule that isn't approved shows a "Not verified" state. It lists the requirements without any results and never looks like a verified rule.
 6. It is readable on a phone and a laptop, in light and dark mode.
 7. Akshay has approved a rule before the screen shows it as verified.
 
@@ -140,6 +145,8 @@ These are in build order. To create them, give Claude Code this prompt from the 
 3. The number of differences, tokens used and Akshay's time are recorded for the accuracy experiment.
 4. Akshay has read the official page and approved each rule by hand.
 5. CS + Economics includes the ECON change that applies to students applying in spring 2027 for fall 2027.
+
+**Before adding any rule:** Settle how the rule format handles requirements that depend on the term, such as the ECON change in criterion 5. Update `docs/rule-format.md` and the format check to match.
 
 **Before starting:** Akshay finishes the answer key for these four majors and keeps it outside the project folder. Run the single-agent reading for the experiment first.
 
@@ -187,3 +194,23 @@ These are in build order. To create them, give Claude Code this prompt from the 
 **Not included:** Predicting admission.
 
 **Depends on:** 4, 9
+
+---
+
+## 11. Approve the Statistics & Computer Science rule
+
+**Goal:** Students can see verified requirements for Statistics & Computer Science, because Akshay has confirmed every field.
+
+**Acceptance criteria**
+1. The minimum grade for MATH 241 is resolved.
+2. Whether CS 124 and CS 125 count toward the two CS courses is resolved.
+3. The order of CS 233 and CS 241 is confirmed on the official page, and the note in `docs/designs/way-5-record-check.md` is updated.
+4. Every requirement has a `locator`. Five are missing: `cs-courses`, `information-session`, `portfolio-application`, `apply-by-term` and `admitted-by-term`.
+5. `docs/rule-format.md` says how to record an answer that comes by email instead of from an official page. Akshay decides this before any such answer goes into the rule.
+6. Anything still unclear stays in `advisorQuestions`. Nothing is guessed.
+7. Akshay sets the rule to `approved` by hand. No agent does.
+8. QA updates the real-rule test in `tests/engine/check-record.test.ts` in the same pull request, and `npm test` passes.
+
+**Not included:** Other majors or screens.
+
+**Depends on:** 3, 5
