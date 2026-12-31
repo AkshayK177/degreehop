@@ -27,6 +27,9 @@ See `data/rules/uiuc/statistics-computer-science.json` for a full example.
 
 To approve a rule, Akshay edits the file by hand: fill in any `locator` that is still `null`, set `status` to `approved` and fill in `approvedBy` and `approvedOn`.
 
+- **Before approving,** Akshay confirms the order of `ifTypicalAlreadyCredited` on the official page, because it affects results.
+- **Test to update:** approving `uiuc/statistics-computer-science`, or changing its `checkedOn` dates, makes the real-rule test in `tests/engine/check-record.test.ts` fail. QA updates that test in the same pull request.
+
 ## Requirement types
 
 Every requirement has an `id`, a `type`, a `label` in our own words, a `sourceId` and a `locator`. The `sourceId` is the `id` of a source in the same file. The locator names the heading on the page where the requirement appears, or is `null` until someone has confirmed it.
@@ -47,7 +50,7 @@ What the extra fields hold:
 | `anyOf` | The courses to choose from, as a list of lists | no |
 | `minGrade` | Lowest grade that counts: `A+`, `A`, `A-`, `B+`, `B`, `B-`, `C+`, `C`, `C-`, `D+`, `D` or `D-` | yes |
 | `typical` | Courses the page names as the usual way to meet the requirement. Not a complete list. | yes |
-| `ifTypicalAlreadyCredited` | Courses the page names for students who already have credit for the typical ones. Not a complete list. | yes |
+| `ifTypicalAlreadyCredited` | Courses the page names for students who already have credit for the typical ones. Not a complete list. Each counts only in place of a typical course the student has transfer or exam credit for. **The order matters:** list them in the order the page gives, because a later course counts only if every earlier one does. If the page gives no order, say so in `advisorQuestions`. | yes |
 | `excluded` | Courses that don't count | yes |
 | `mustBeTakenAt` | Name of the school where the courses must be taken | yes |
 | `poolIsComplete` | Must be `false` for now. The format has no place for a full list. | no |
@@ -59,7 +62,7 @@ What the extra fields hold:
 - Use `null` when the page doesn't state a value. Don't fill in what seems likely, and explain it in `advisorQuestions`.
 - Write a course code as the subject in capital letters, a space and three digits, with one capital letter after them if the school uses it: `STAT 400`, `C S 312`, `ECO 304K`.
 - In `anyOf`, a course and its cross-listed number go together: `["STAT 400", "MATH 463"]` counts as one course.
-- When `poolIsComplete` is `false`, a course that isn't listed must give the result `needs-advisor`, not `not-met`.
+- When `poolIsComplete` is `false`, a course in the same subject that isn't listed, with a high enough grade, must give the result `needs-advisor`, not `not-met`, whenever it could decide the result.
 - `action` and `timing` items are shown to the student. The app doesn't mark them as met by itself.
 
 ## The check
